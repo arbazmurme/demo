@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dexterous Technology — Food Delivery Website & App Development</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 32px 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .company-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 115px;
+    }
+    .stat-box .val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .stat-box .lbl {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .search-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 260px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .select-input {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Compare bar */
+    .compare-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .compare-bar.visible { display: flex; }
+    .compare-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .compare-chip {
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .compare-chip button {
+      border: none;
+      background: none;
+      color: var(--subtle);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      padding: 0;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: #cbd5e1;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .pkg-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-id { background: var(--surface-2); color: var(--muted); }
+    .badge-stage { background: var(--primary-soft); color: var(--primary); }
+    .badge-inherit { background: var(--amber-soft); color: var(--amber); cursor: pointer; }
+    .card h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+    .suitable {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Option switcher */
+    .options-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .opt-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .price small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .timeline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Tech specs */
+    .specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .spec-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .spec-label {
+      font-size: 11px;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: block;
+    }
+    .spec-val {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .upgrade-note {
+      font-size: 13px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* Features */
+    .features-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .feature-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .feature-list li::marker { color: var(--accent); }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .compare-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Terms section */
+    .terms-card {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .terms-card h3 { margin-top: 0; font-size: 18px; }
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+    }
+    .terms-box h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .terms-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 860px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-section { margin-top: 18px; }
+    .modal-section h4 { margin: 0 0 8px; font-size: 14px; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .all-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 6px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table th { background: var(--surface-2); font-weight: 700; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="company-pill" id="company-name"></div>
+          <h1 id="project-title"></h1>
+          <div class="hero-meta">
+            <span id="market-info"></span>
+            <span id="currency-info"></span>
+            <span id="asof-info"></span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="val" id="stat-packages">0</div>
+            <div class="lbl">Packages</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="stat-range">₹0</div>
+            <div class="lbl">Starting From</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="controls-row">
+        <div class="tabs" id="track-tabs">
+          <button class="tab-btn active" data-track="all">All Packages (15)</button>
+          <button class="tab-btn" data-track="web">Web &amp; Starter (1–4)</button>
+          <button class="tab-btn" data-track="apps">Single-Brand Apps (5–9)</button>
+          <button class="tab-btn" data-track="enterprise">Marketplace &amp; Enterprise AI (10–15)</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="search-input" class="search-input" placeholder="Search packages, features, AI, iOS..." />
+          <select id="platform-filter" class="select-input">
+            <option value="all">All Platforms</option>
+            <option value="web-only">Web Only (No Customer App)</option>
+            <option value="android">Includes Android App</option>
+            <option value="ios">Includes iOS App</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="compare-bar" id="compare-bar">
+      <div class="compare-chips" id="compare-chips"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="clear-compare">Clear</button>
+        <button class="btn btn-primary" id="open-compare">Compare Selected</button>
+      </div>
+    </div>
+
+    <main class="grid" id="packages-grid"></main>
+
+    <section class="terms-card">
+      <h3>Terms &amp; Pricing Notes</h3>
+      <p id="price-basis" style="margin:6px 0 8px; color:var(--muted); font-size:14px;"></p>
+      <p id="timeline-note" style="margin:0; color:var(--subtle); font-size:13px;"></p>
+      <div class="terms-grid">
+        <div class="terms-box">
+          <h4>Included in Packages</h4>
+          <ul id="terms-included"></ul>
+        </div>
+        <div class="terms-box">
+          <h4>Excluded / Billed Separately</h4>
+          <ul id="terms-extra"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const CATALOG = {"company": "Dexterous Technology", "project": "Food Delivery Website & App Development", "market": "Hyderabad, Telangana, India", "currency": "INR", "asOf": "2026-12-19", "terms": {"priceBasis": "One-time starting prices excluding GST and third-party charges. All options share the same business features within a package.", "included": ["Branding", "Two consolidated review rounds per approved design milestone", "Functional testing", "Initial deployment to client environment", "Submission assistance for included apps"], "extra": ["Domain, cloud, storage and monitoring", "App store accounts", "Payment, maps, messaging and AI usage", "Additional customization and maintenance"], "timeline": "Working days exclude external approval, store review, client and data delays."}, "packages": [{"id": 1, "name": "Restaurant Web Presence", "stage": "Static", "website": "Responsive static", "webPanels": [], "operationalApps": {}, "backendAndDatabase": false, "options": [{"optionId": "P1-A", "customerAppPlatforms": [], "startingPriceINR": 9900, "deliveryWorkingDays": {"min": 4, "max": 6}}], "inheritsFromPackageId": null, "featuresAdded": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO"], "suitableFor": "Small restaurants, cafés and bakeries", "upgradeBenefit": "Help customers discover and contact the restaurant", "scope": "Five informational pages, one location and client-provided content. No database, admin, login, ordering or payments.", "bugFixSupportDays": 15, "developmentApproach": "Hand-coded with reusable components"}, {"id": 2, "name": "Digital Menu", "stage": "Dynamic", "website": "Dynamic menu", "webPanels": ["Basic admin"], "operationalApps": {}, "backendAndDatabase": true, "options": [{"optionId": "P2-A", "customerAppPlatforms": [], "startingPriceINR": 24900, "deliveryWorkingDays": {"min": 8, "max": 12}}], "inheritsFromPackageId": 1, "featuresAdded": ["Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu"], "suitableFor": "Cafés and restaurants with changing menus", "upgradeBenefit": "Update menu prices and availability independently", "scope": "One restaurant and one admin role. No online ordering.", "bugFixSupportDays": 15, "developmentApproach": "Reusable product with configuration"}, {"id": 3, "name": "Online Ordering Starter", "stage": "Starter", "website": "Restaurant ordering", "webPanels": ["Basic admin"], "operationalApps": {}, "backendAndDatabase": true, "options": [{"optionId": "P3-A", "customerAppPlatforms": [], "startingPriceINR": 39900, "deliveryWorkingDays": {"min": 12, "max": 18}}], "inheritsFromPackageId": 2, "featuresAdded": ["Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu", "Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history"], "suitableFor": "Local restaurants and home kitchens", "upgradeBenefit": "Accept direct online orders", "scope": "One outlet with manual fulfilment and status tracking only.", "bugFixSupportDays": 15, "developmentApproach": "Reusable product with configuration"}, {"id": 4, "name": "Restaurant Ordering Pro", "stage": "Web commerce", "website": "Restaurant ordering", "webPanels": ["Restaurant admin"], "operationalApps": {}, "backendAndDatabase": true, "options": [{"optionId": "P4-A", "customerAppPlatforms": [], "startingPriceINR": 64900, "deliveryWorkingDays": {"min": 18, "max": 25}}], "inheritsFromPackageId": 3, "featuresAdded": ["Online payments via UPI, cards and net banking", "Food variants and portions", "Meal add-ons", "Coupons and discounts", "Minimum order value", "Pincode delivery settings", "Customer management", "Scheduled orders", "Payments and manual refunds", "Sales reports", "Order email notifications"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu", "Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history", "Online payments via UPI, cards and net banking", "Food variants and portions", "Meal add-ons", "Coupons and discounts", "Minimum order value", "Pincode delivery settings", "Customer management", "Scheduled orders", "Payments and manual refunds", "Sales reports", "Order email notifications"], "suitableFor": "Established restaurants and cloud kitchens", "upgradeBenefit": "Accept prepaid orders and promote customized meals", "scope": "One restaurant, one gateway and standard promotions.", "bugFixSupportDays": 15, "developmentApproach": "Reusable product with configuration"}, {"id": 5, "name": "Food Delivery MVP", "stage": "MVP", "website": "Restaurant ordering", "webPanels": ["Restaurant admin"], "operationalApps": {}, "backendAndDatabase": true, "options": [{"optionId": "P5-A", "customerAppPlatforms": ["Android"], "startingPriceINR": 99000, "deliveryWorkingDays": {"min": 25, "max": 35}}, {"optionId": "P5-B", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 124000, "deliveryWorkingDays": {"min": 32, "max": 42}}], "inheritsFromPackageId": 4, "featuresAdded": ["Mobile food ordering", "Mobile OTP login", "Saved addresses", "Push notifications", "Website and app order synchronization", "App store submission assistance"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu", "Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history", "Online payments via UPI, cards and net banking", "Food variants and portions", "Meal add-ons", "Coupons and discounts", "Minimum order value", "Pincode delivery settings", "Customer management", "Scheduled orders", "Payments and manual refunds", "Sales reports", "Order email notifications", "Mobile food ordering", "Mobile OTP login", "Saved addresses", "Push notifications", "Website and app order synchronization", "App store submission assistance"], "suitableFor": "Single-restaurant startups", "upgradeBenefit": "Test demand for branded mobile ordering", "scope": "One restaurant with manual delivery coordination.", "bugFixSupportDays": 30, "developmentApproach": "Reusable product with configuration"}, {"id": 6, "name": "Food Delivery MMP", "stage": "MMP", "website": "Restaurant ordering", "webPanels": ["Restaurant admin"], "operationalApps": {}, "backendAndDatabase": true, "options": [{"optionId": "P6-A", "customerAppPlatforms": ["Android"], "startingPriceINR": 149000, "deliveryWorkingDays": {"min": 35, "max": 45}}, {"optionId": "P6-B", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 179000, "deliveryWorkingDays": {"min": 42, "max": 55}}], "inheritsFromPackageId": 5, "featuresAdded": ["Advanced food search and filters", "Favourites", "One-click reordering", "Ratings and reviews", "Food combos", "Referral and reward points", "Promotional push notifications", "Feedback management", "Support tickets", "Order cancellations", "Delivery radius", "Purchase reports", "Advanced sales dashboard"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu", "Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history", "Online payments via UPI, cards and net banking", "Food variants and portions", "Meal add-ons", "Coupons and discounts", "Minimum order value", "Pincode delivery settings", "Customer management", "Scheduled orders", "Payments and manual refunds", "Sales reports", "Order email notifications", "Mobile food ordering", "Mobile OTP login", "Saved addresses", "Push notifications", "Website and app order synchronization", "App store submission assistance", "Advanced food search and filters", "Favourites", "One-click reordering", "Ratings and reviews", "Food combos", "Referral and reward points", "Promotional push notifications", "Feedback management", "Support tickets", "Order cancellations", "Delivery radius", "Purchase reports", "Advanced sales dashboard"], "suitableFor": "Growing restaurants and cloud kitchens", "upgradeBenefit": "Encourage repeat purchases and measure marketing performance", "scope": "One restaurant with configurable engagement modules.", "bugFixSupportDays": 30, "developmentApproach": "Reusable product with configuration"}, {"id": 7, "name": "Professional Delivery", "stage": "Professional", "website": "Restaurant ordering", "webPanels": ["Restaurant admin"], "operationalApps": {"deliveryPartner": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P7-A", "customerAppPlatforms": ["Android"], "startingPriceINR": 225000, "deliveryWorkingDays": {"min": 45, "max": 60}}, {"optionId": "P7-B", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 265000, "deliveryWorkingDays": {"min": 55, "max": 70}}], "inheritsFromPackageId": 6, "featuresAdded": ["Delivery partner management", "Rider online status", "Manual assignment and reassignment", "Live GPS tracking", "Map navigation", "Delivery ETA", "Pickup confirmation", "OTP delivery verification", "COD collection and handover", "Failed deliveries", "Rider earnings reports", "Delivery performance dashboard"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu", "Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history", "Online payments via UPI, cards and net banking", "Food variants and portions", "Meal add-ons", "Coupons and discounts", "Minimum order value", "Pincode delivery settings", "Customer management", "Scheduled orders", "Payments and manual refunds", "Sales reports", "Order email notifications", "Mobile food ordering", "Mobile OTP login", "Saved addresses", "Push notifications", "Website and app order synchronization", "App store submission assistance", "Advanced food search and filters", "Favourites", "One-click reordering", "Ratings and reviews", "Food combos", "Referral and reward points", "Promotional push notifications", "Feedback management", "Support tickets", "Order cancellations", "Delivery radius", "Purchase reports", "Advanced sales dashboard", "Delivery partner management", "Rider online status", "Manual assignment and reassignment", "Live GPS tracking", "Map navigation", "Delivery ETA", "Pickup confirmation", "OTP delivery verification", "COD collection and handover", "Failed deliveries", "Rider earnings reports", "Delivery performance dashboard"], "suitableFor": "Restaurants with their own riders", "upgradeBenefit": "Manage deliveries in-house with live tracking", "scope": "Single restaurant with manual dispatch.", "bugFixSupportDays": 30, "developmentApproach": "Reusable product with configuration"}, {"id": 8, "name": "Multi-Branch Starter", "stage": "Multi-branch", "website": "Restaurant ordering", "webPanels": ["Super admin", "Branch manager"], "operationalApps": {"deliveryPartner": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P8-A", "customerAppPlatforms": ["Android"], "startingPriceINR": 325000, "deliveryWorkingDays": {"min": 60, "max": 75}}, {"optionId": "P8-B", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 375000, "deliveryWorkingDays": {"min": 70, "max": 85}}], "inheritsFromPackageId": 7, "featuresAdded": ["Branch management", "Branch menus, pricing and availability", "Nearest serviceable branch selection", "Branch order routing", "Branch delivery zones", "Branch rider assignment", "Outlet timings", "Branch sales reports", "Consolidated dashboard"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu", "Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history", "Online payments via UPI, cards and net banking", "Food variants and portions", "Meal add-ons", "Coupons and discounts", "Minimum order value", "Pincode delivery settings", "Customer management", "Scheduled orders", "Payments and manual refunds", "Sales reports", "Order email notifications", "Mobile food ordering", "Mobile OTP login", "Saved addresses", "Push notifications", "Website and app order synchronization", "App store submission assistance", "Advanced food search and filters", "Favourites", "One-click reordering", "Ratings and reviews", "Food combos", "Referral and reward points", "Promotional push notifications", "Feedback management", "Support tickets", "Order cancellations", "Delivery radius", "Purchase reports", "Advanced sales dashboard", "Delivery partner management", "Rider online status", "Manual assignment and reassignment", "Live GPS tracking", "Map navigation", "Delivery ETA", "Pickup confirmation", "OTP delivery verification", "COD collection and handover", "Failed deliveries", "Rider earnings reports", "Delivery performance dashboard", "Branch management", "Branch menus, pricing and availability", "Nearest serviceable branch selection", "Branch order routing", "Branch delivery zones", "Branch rider assignment", "Outlet timings", "Branch sales reports", "Consolidated dashboard"], "suitableFor": "Single-brand restaurant chains", "upgradeBenefit": "Route orders to a serviceable outlet and manage every branch centrally", "scope": "One brand and city, up to five branches configured. No independent vendors, commissions or settlements.", "bugFixSupportDays": 30, "developmentApproach": "Reusable product with configuration"}, {"id": 9, "name": "Restaurant Business Plus", "stage": "Advanced operations", "website": "Restaurant ordering", "webPanels": ["Super admin", "Branch manager", "Kitchen", "Inventory", "CRM"], "operationalApps": {"deliveryPartner": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P9-A", "customerAppPlatforms": ["Android"], "startingPriceINR": 475000, "deliveryWorkingDays": {"min": 75, "max": 95}}, {"optionId": "P9-B", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 535000, "deliveryWorkingDays": {"min": 85, "max": 110}}], "inheritsFromPackageId": 8, "featuresAdded": ["Multi-brand management", "Kitchen display and order tickets", "Preparation status", "Recipes and ingredients", "Raw material inventory", "Recipe-based stock deduction", "Purchases and suppliers", "Stock transfers", "Wastage and low-stock reports", "Employee roles and permissions", "CRM", "Membership and loyalty", "Branch expenses", "Food cost and profitability reports"], "features": ["Home and About Us pages", "Food menu showcase", "Photo gallery", "Opening hours and contact details", "WhatsApp and click-to-call", "Google Maps embed", "Social media links", "Basic SEO", "Secure admin login", "Food categories and items", "Menu prices and images", "Availability controls", "Banner management", "Restaurant information editor", "QR code digital menu", "Customer registration and login", "Food search", "Cart and checkout", "Delivery addresses", "Cash on delivery", "Delivery and takeaway", "Accept and reject orders", "Order management and status tracking", "Basic delivery charges", "Order history", "Online payments via UPI, cards and net banking", "Food variants and portions", "Meal add-ons", "Coupons and discounts", "Minimum order value", "Pincode delivery settings", "Customer management", "Scheduled orders", "Payments and manual refunds", "Sales reports", "Order email notifications", "Mobile food ordering", "Mobile OTP login", "Saved addresses", "Push notifications", "Website and app order synchronization", "App store submission assistance", "Advanced food search and filters", "Favourites", "One-click reordering", "Ratings and reviews", "Food combos", "Referral and reward points", "Promotional push notifications", "Feedback management", "Support tickets", "Order cancellations", "Delivery radius", "Purchase reports", "Advanced sales dashboard", "Delivery partner management", "Rider online status", "Manual assignment and reassignment", "Live GPS tracking", "Map navigation", "Delivery ETA", "Pickup confirmation", "OTP delivery verification", "COD collection and handover", "Failed deliveries", "Rider earnings reports", "Delivery performance dashboard", "Branch management", "Branch menus, pricing and availability", "Nearest serviceable branch selection", "Branch order routing", "Branch delivery zones", "Branch rider assignment", "Outlet timings", "Branch sales reports", "Consolidated dashboard", "Multi-brand management", "Kitchen display and order tickets", "Preparation status", "Recipes and ingredients", "Raw material inventory", "Recipe-based stock deduction", "Purchases and suppliers", "Stock transfers", "Wastage and low-stock reports", "Employee roles and permissions", "CRM", "Membership and loyalty", "Branch expenses", "Food cost and profitability reports"], "suitableFor": "Multi-brand kitchens and restaurant chains", "upgradeBenefit": "Control ingredient costs and outlet profitability", "scope": "Two brands and five initial outlets. POS hardware integration and full accounting excluded.", "bugFixSupportDays": 30, "developmentApproach": "Customized reusable modules"}, {"id": 10, "name": "Food Marketplace Starter", "stage": "Multi-vendor", "website": "Marketplace ordering", "webPanels": ["Super admin", "Restaurant partner"], "operationalApps": {"deliveryPartner": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P10-A", "customerAppPlatforms": ["Android"], "startingPriceINR": 650000, "deliveryWorkingDays": {"min": 85, "max": 110}}, {"optionId": "P10-B", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 725000, "deliveryWorkingDays": {"min": 95, "max": 125}}], "inheritsFromPackageId": null, "featuresAdded": ["Restaurant registration, document review and approval", "Location-based restaurant discovery", "Restaurant menu management", "Restaurant order acceptance", "Customer ordering and checkout", "Restaurant commissions", "Platform and delivery fees", "Online payments and COD", "Manual rider assignment", "Live delivery tracking", "Offers and coupons", "Restaurant ratings and reviews", "Settlement statements", "Manual payout records", "Sales and commission reports", "App store submission assistance"], "features": ["Restaurant registration, document review and approval", "Location-based restaurant discovery", "Restaurant menu management", "Restaurant order acceptance", "Customer ordering and checkout", "Restaurant commissions", "Platform and delivery fees", "Online payments and COD", "Manual rider assignment", "Live delivery tracking", "Offers and coupons", "Restaurant ratings and reviews", "Settlement statements", "Manual payout records", "Sales and commission reports", "App store submission assistance"], "suitableFor": "Local food delivery aggregators", "upgradeBenefit": "Earn commissions and fees from independent restaurants", "scope": "One city, one payment gateway, one restaurant per cart and assistance onboarding ten restaurants. No automated bank payouts.", "bugFixSupportDays": 60, "developmentApproach": "Customized reusable modules"}, {"id": 11, "name": "Food Marketplace Growth", "stage": "Growth", "website": "Marketplace ordering", "webPanels": ["Super admin", "Restaurant partner", "Support"], "operationalApps": {"deliveryPartner": ["Android"], "restaurantPartner": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P11-A", "customerAppPlatforms": ["Android"], "startingPriceINR": 950000, "deliveryWorkingDays": {"min": 110, "max": 140}}, {"optionId": "P11-B", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 1040000, "deliveryWorkingDays": {"min": 120, "max": 155}}], "inheritsFromPackageId": 10, "featuresAdded": ["Automatic rider assignment", "Rider acceptance and timeouts", "Distance-based delivery pricing", "Rider incentives", "Rider wallet and earnings", "Restaurant financial ledger", "Configurable commissions", "Gateway payout integration", "Refund and settlement reconciliation", "Restaurant subscriptions", "Featured listings and sponsored promotions", "Customer referrals", "Support management", "Zone performance reports", "Restaurant analytics"], "features": ["Restaurant registration, document review and approval", "Location-based restaurant discovery", "Restaurant menu management", "Restaurant order acceptance", "Customer ordering and checkout", "Restaurant commissions", "Platform and delivery fees", "Online payments and COD", "Manual rider assignment", "Live delivery tracking", "Offers and coupons", "Restaurant ratings and reviews", "Settlement statements", "Manual payout records", "Sales and commission reports", "App store submission assistance", "Automatic rider assignment", "Rider acceptance and timeouts", "Distance-based delivery pricing", "Rider incentives", "Rider wallet and earnings", "Restaurant financial ledger", "Configurable commissions", "Gateway payout integration", "Refund and settlement reconciliation", "Restaurant subscriptions", "Featured listings and sponsored promotions", "Customer referrals", "Support management", "Zone performance reports", "Restaurant analytics"], "suitableFor": "Growing aggregators", "upgradeBenefit": "Automate dispatch and expand revenue streams", "scope": "One city and one supported payout integration subject to provider approval.", "bugFixSupportDays": 60, "developmentApproach": "Customized reusable modules"}, {"id": 12, "name": "Premium Food Delivery Suite", "stage": "Premium", "website": "Marketplace ordering", "webPanels": ["Super admin", "Restaurant partner", "Support", "City admin", "Zone manager", "Finance", "CRM", "Franchise management"], "operationalApps": {"deliveryPartner": ["Android"], "restaurantPartner": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P12-A", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 1450000, "deliveryWorkingDays": {"min": 140, "max": 180}}], "inheritsFromPackageId": 11, "featuresAdded": ["Multi-city management", "City commissions and delivery pricing", "Franchise management and revenue statements", "Multi-order delivery batching", "Rule-based peak pricing", "Advanced incentive rules", "CRM and support", "Accounts and finance", "COD reconciliation", "Payment disputes", "Restaurant advertising", "Customer memberships", "Central analytics", "Employee roles and activity logs"], "features": ["Restaurant registration, document review and approval", "Location-based restaurant discovery", "Restaurant menu management", "Restaurant order acceptance", "Customer ordering and checkout", "Restaurant commissions", "Platform and delivery fees", "Online payments and COD", "Manual rider assignment", "Live delivery tracking", "Offers and coupons", "Restaurant ratings and reviews", "Settlement statements", "Manual payout records", "Sales and commission reports", "App store submission assistance", "Automatic rider assignment", "Rider acceptance and timeouts", "Distance-based delivery pricing", "Rider incentives", "Rider wallet and earnings", "Restaurant financial ledger", "Configurable commissions", "Gateway payout integration", "Refund and settlement reconciliation", "Restaurant subscriptions", "Featured listings and sponsored promotions", "Customer referrals", "Support management", "Zone performance reports", "Restaurant analytics", "Multi-city management", "City commissions and delivery pricing", "Franchise management and revenue statements", "Multi-order delivery batching", "Rule-based peak pricing", "Advanced incentive rules", "CRM and support", "Accounts and finance", "COD reconciliation", "Payment disputes", "Restaurant advertising", "Customer memberships", "Central analytics", "Employee roles and activity logs"], "suitableFor": "Regional delivery companies", "upgradeBenefit": "Coordinate operations and finances across cities", "scope": "Three initial cities, one franchise agreement model and standard reconciliation. Full ERP excluded.", "bugFixSupportDays": 60, "developmentApproach": "Customized reusable modules"}, {"id": 13, "name": "Enterprise Food Platform", "stage": "Enterprise", "website": "Marketplace ordering", "webPanels": ["Super admin", "Restaurant partner", "Support", "City admin", "Zone manager", "Finance", "CRM", "Franchise management", "Department dashboards"], "operationalApps": {"deliveryPartner": ["Android"], "restaurantPartner": ["Android", "iOS"], "fieldEmployee": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P13-A", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 2500000, "deliveryWorkingDays": {"min": 180, "max": 240}}], "inheritsFromPackageId": 12, "featuresAdded": ["Department management", "Central franchise and vendor controls", "Multi-level approvals", "Advanced reconciliation", "Enterprise business intelligence", "Multilingual interface", "ERP or CRM integration", "Design system and optimized frontend", "Role-based real-time dashboards and data visualization", "Modular backend and API management", "Database optimization and Redis caching", "Background jobs and queues", "Load balancing and horizontal scaling", "High availability", "Access controls and admin MFA", "Audit logs, encryption and API rate limiting", "Automated backups and recovery planning", "Automated tests and CI/CD", "Central logging and monitoring", "Load and performance testing"], "features": ["Restaurant registration, document review and approval", "Location-based restaurant discovery", "Restaurant menu management", "Restaurant order acceptance", "Customer ordering and checkout", "Restaurant commissions", "Platform and delivery fees", "Online payments and COD", "Manual rider assignment", "Live delivery tracking", "Offers and coupons", "Restaurant ratings and reviews", "Settlement statements", "Manual payout records", "Sales and commission reports", "App store submission assistance", "Automatic rider assignment", "Rider acceptance and timeouts", "Distance-based delivery pricing", "Rider incentives", "Rider wallet and earnings", "Restaurant financial ledger", "Configurable commissions", "Gateway payout integration", "Refund and settlement reconciliation", "Restaurant subscriptions", "Featured listings and sponsored promotions", "Customer referrals", "Support management", "Zone performance reports", "Restaurant analytics", "Multi-city management", "City commissions and delivery pricing", "Franchise management and revenue statements", "Multi-order delivery batching", "Rule-based peak pricing", "Advanced incentive rules", "CRM and support", "Accounts and finance", "COD reconciliation", "Payment disputes", "Restaurant advertising", "Customer memberships", "Central analytics", "Employee roles and activity logs", "Department management", "Central franchise and vendor controls", "Multi-level approvals", "Advanced reconciliation", "Enterprise business intelligence", "Multilingual interface", "ERP or CRM integration", "Design system and optimized frontend", "Role-based real-time dashboards and data visualization", "Modular backend and API management", "Database optimization and Redis caching", "Background jobs and queues", "Load balancing and horizontal scaling", "High availability", "Access controls and admin MFA", "Audit logs, encryption and API rate limiting", "Automated backups and recovery planning", "Automated tests and CI/CD", "Central logging and monitoring", "Load and performance testing"], "suitableFor": "Large aggregators and franchise networks", "upgradeBenefit": "Scale transaction handling and strengthen operational controls", "scope": "One ERP or CRM connector, two languages, one primary region with zone redundancy and an agreed load target. Cloud bills, independent audits and dedicated 24/7 operations excluded.", "bugFixSupportDays": 90, "developmentApproach": "Enterprise engineering on validated commerce modules"}, {"id": 14, "name": "Smart Enterprise", "stage": "Smart enterprise", "website": "Marketplace ordering", "webPanels": ["Super admin", "Restaurant partner", "Support", "City admin", "Zone manager", "Finance", "CRM", "Franchise management", "Department dashboards"], "operationalApps": {"deliveryPartner": ["Android"], "restaurantPartner": ["Android", "iOS"], "fieldEmployee": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P14-A", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 3600000, "deliveryWorkingDays": {"min": 220, "max": 290}}], "inheritsFromPackageId": 13, "featuresAdded": ["Rule-based order escalation and delay alerts", "Restaurant performance alerts", "Rule-based rider allocation", "Customer segmentation and marketing automation", "Settlement exception alerts", "Scheduled reports and approval rules", "AI-assisted customer support", "AI food descriptions and promotional drafts", "Intelligent food search", "Basic personalized recommendations", "Review sentiment analysis", "AI ticket classification", "AI report summaries", "Human approval for sensitive actions", "AI usage and cost monitoring"], "features": ["Restaurant registration, document review and approval", "Location-based restaurant discovery", "Restaurant menu management", "Restaurant order acceptance", "Customer ordering and checkout", "Restaurant commissions", "Platform and delivery fees", "Online payments and COD", "Manual rider assignment", "Live delivery tracking", "Offers and coupons", "Restaurant ratings and reviews", "Settlement statements", "Manual payout records", "Sales and commission reports", "App store submission assistance", "Automatic rider assignment", "Rider acceptance and timeouts", "Distance-based delivery pricing", "Rider incentives", "Rider wallet and earnings", "Restaurant financial ledger", "Configurable commissions", "Gateway payout integration", "Refund and settlement reconciliation", "Restaurant subscriptions", "Featured listings and sponsored promotions", "Customer referrals", "Support management", "Zone performance reports", "Restaurant analytics", "Multi-city management", "City commissions and delivery pricing", "Franchise management and revenue statements", "Multi-order delivery batching", "Rule-based peak pricing", "Advanced incentive rules", "CRM and support", "Accounts and finance", "COD reconciliation", "Payment disputes", "Restaurant advertising", "Customer memberships", "Central analytics", "Employee roles and activity logs", "Department management", "Central franchise and vendor controls", "Multi-level approvals", "Advanced reconciliation", "Enterprise business intelligence", "Multilingual interface", "ERP or CRM integration", "Design system and optimized frontend", "Role-based real-time dashboards and data visualization", "Modular backend and API management", "Database optimization and Redis caching", "Background jobs and queues", "Load balancing and horizontal scaling", "High availability", "Access controls and admin MFA", "Audit logs, encryption and API rate limiting", "Automated backups and recovery planning", "Automated tests and CI/CD", "Central logging and monitoring", "Load and performance testing", "Rule-based order escalation and delay alerts", "Restaurant performance alerts", "Rule-based rider allocation", "Customer segmentation and marketing automation", "Settlement exception alerts", "Scheduled reports and approval rules", "AI-assisted customer support", "AI food descriptions and promotional drafts", "Intelligent food search", "Basic personalized recommendations", "Review sentiment analysis", "AI ticket classification", "AI report summaries", "Human approval for sensitive actions", "AI usage and cost monitoring"], "suitableFor": "Established delivery platforms", "upgradeBenefit": "Reduce manual support and reporting work", "scope": "One external AI provider, approved knowledge base and selected workflows. No proprietary large model training.", "bugFixSupportDays": 90, "developmentApproach": "Enterprise development with external AI services"}, {"id": 15, "name": "AI Enterprise Ecosystem", "stage": "Advanced AI", "website": "Marketplace ordering", "webPanels": ["Super admin", "Restaurant partner", "Support", "City admin", "Zone manager", "Finance", "CRM", "Franchise management", "Department dashboards"], "operationalApps": {"deliveryPartner": ["Android"], "restaurantPartner": ["Android", "iOS"], "fieldEmployee": ["Android"]}, "backendAndDatabase": true, "options": [{"optionId": "P15-A", "customerAppPlatforms": ["Android", "iOS"], "startingPriceINR": 5500000, "deliveryWorkingDays": {"min": 280, "max": 380}}], "inheritsFromPackageId": 14, "featuresAdded": ["Personalized recommendations and promotions", "Customer behaviour, purchase and retention analysis", "Customer segmentation", "Zone order and demand forecasting", "Rider requirement forecasts and allocation suggestions", "Predictive delivery times and delay risk", "Route optimization assistance", "Restaurant demand and performance predictions", "Ingredient forecasts for connected kitchens", "Suspicious order, coupon and payment alerts", "Pricing suggestions and revenue forecasts", "Decision dashboard", "Analytics pipelines and historical data processing", "Custom model development and validation", "Model and data quality monitoring", "Retraining workflow", "Human approval and override controls"], "features": ["Restaurant registration, document review and approval", "Location-based restaurant discovery", "Restaurant menu management", "Restaurant order acceptance", "Customer ordering and checkout", "Restaurant commissions", "Platform and delivery fees", "Online payments and COD", "Manual rider assignment", "Live delivery tracking", "Offers and coupons", "Restaurant ratings and reviews", "Settlement statements", "Manual payout records", "Sales and commission reports", "App store submission assistance", "Automatic rider assignment", "Rider acceptance and timeouts", "Distance-based delivery pricing", "Rider incentives", "Rider wallet and earnings", "Restaurant financial ledger", "Configurable commissions", "Gateway payout integration", "Refund and settlement reconciliation", "Restaurant subscriptions", "Featured listings and sponsored promotions", "Customer referrals", "Support management", "Zone performance reports", "Restaurant analytics", "Multi-city management", "City commissions and delivery pricing", "Franchise management and revenue statements", "Multi-order delivery batching", "Rule-based peak pricing", "Advanced incentive rules", "CRM and support", "Accounts and finance", "COD reconciliation", "Payment disputes", "Restaurant advertising", "Customer memberships", "Central analytics", "Employee roles and activity logs", "Department management", "Central franchise and vendor controls", "Multi-level approvals", "Advanced reconciliation", "Enterprise business intelligence", "Multilingual interface", "ERP or CRM integration", "Design system and optimized frontend", "Role-based real-time dashboards and data visualization", "Modular backend and API management", "Database optimization and Redis caching", "Background jobs and queues", "Load balancing and horizontal scaling", "High availability", "Access controls and admin MFA", "Audit logs, encryption and API rate limiting", "Automated backups and recovery planning", "Automated tests and CI/CD", "Central logging and monitoring", "Load and performance testing", "Rule-based order escalation and delay alerts", "Restaurant performance alerts", "Rule-based rider allocation", "Customer segmentation and marketing automation", "Settlement exception alerts", "Scheduled reports and approval rules", "AI-assisted customer support", "AI food descriptions and promotional drafts", "Intelligent food search", "Basic personalized recommendations", "Review sentiment analysis", "AI ticket classification", "AI report summaries", "Human approval for sensitive actions", "AI usage and cost monitoring", "Personalized recommendations and promotions", "Customer behaviour, purchase and retention analysis", "Customer segmentation", "Zone order and demand forecasting", "Rider requirement forecasts and allocation suggestions", "Predictive delivery times and delay risk", "Route optimization assistance", "Restaurant demand and performance predictions", "Ingredient forecasts for connected kitchens", "Suspicious order, coupon and payment alerts", "Pricing suggestions and revenue forecasts", "Decision dashboard", "Analytics pipelines and historical data processing", "Custom model development and validation", "Model and data quality monitoring", "Retraining workflow", "Human approval and override controls"], "suitableFor": "Large data-driven marketplaces", "upgradeBenefit": "Forecast demand and improve resource planning", "scope": "Three custom model families for demand, recommendations and anomalies. Other outputs use shared predictions, rules, optimization or APIs. Requires validated historical data. No accuracy guarantee.", "bugFixSupportDays": 90, "developmentApproach": "Enterprise development with custom ML and external AI services"}]};
+
+    const state = {
+      track: 'all',
+      search: '',
+      platform: 'all',
+      selectedOptionByPkg: {},
+      compareIds: []
+    };
+
+    const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
+
+    function getTrack(id) {
+      if (id <= 4) return 'web';
+      if (id <= 9) return 'apps';
+      return 'enterprise';
+    }
+
+    function formatOpsApps(ops) {
+      const entries = Object.entries(ops || {});
+      if (!entries.length) return 'None';
+      const labels = {
+        deliveryPartner: 'Delivery',
+        restaurantPartner: 'Restaurant',
+        fieldEmployee: 'Field Staff'
+      };
+      return entries.map(([k, plats]) => `${labels[k] || k} (${plats.join('+')})`).join(', ');
+    }
+
+    function initHeader() {
+      document.getElementById('company-name').textContent = CATALOG.company;
+      document.getElementById('project-title').textContent = CATALOG.project;
+      document.getElementById('market-info').textContent = '📍 ' + CATALOG.market;
+      document.getElementById('currency-info').textContent = '💱 ' + CATALOG.currency;
+      document.getElementById('asof-info').textContent = '🗓️ As of ' + CATALOG.asOf;
+      document.getElementById('stat-packages').textContent = CATALOG.packages.length;
+      const minPrice = Math.min(...CATALOG.packages.flatMap(p => p.options.map(o => o.startingPriceINR)));
+      document.getElementById('stat-range').textContent = formatINR(minPrice);
+
+      document.getElementById('price-basis').textContent = CATALOG.terms.priceBasis;
+      document.getElementById('timeline-note').textContent = '⏱️ ' + CATALOG.terms.timeline;
+      document.getElementById('terms-included').innerHTML = CATALOG.terms.included.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('terms-extra').innerHTML = CATALOG.terms.extra.map(i => `<li>${i}</li>`).join('');
+    }
+
+    function matchesFilters(pkg) {
+      if (state.track !== 'all' && getTrack(pkg.id) !== state.track) return false;
+
+      if (state.platform === 'web-only') {
+        if (!pkg.options.some(o => o.customerAppPlatforms.length === 0)) return false;
+      } else if (state.platform === 'android') {
+        if (!pkg.options.some(o => o.customerAppPlatforms.includes('Android'))) return false;
+      } else if (state.platform === 'ios') {
+        if (!pkg.options.some(o => o.customerAppPlatforms.includes('iOS'))) return false;
+      }
+
+      if (state.search.trim()) {
+        const q = state.search.toLowerCase();
+        const hay = [
+          pkg.name,
+          pkg.stage,
+          pkg.suitableFor,
+          pkg.upgradeBenefit,
+          pkg.scope,
+          pkg.website,
+          ...(pkg.webPanels || []),
+          ...(pkg.features || [])
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('packages-grid');
+      const filtered = CATALOG.packages.filter(matchesFilters);
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state"><h3>No matching packages</h3><p>Try clearing your search or changing the platform filter.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(pkg => {
+        const optIdx = state.selectedOptionByPkg[pkg.id] ?? 0;
+        const opt = pkg.options[optIdx] || pkg.options[0];
+        const isCompared = state.compareIds.includes(pkg.id);
+        const added = pkg.featuresAdded || [];
+        const previewFeatures = added.slice(0, 5);
+
+        return `
+          <article class="card" id="pkg-${pkg.id}">
+            <div class="card-header">
+              <div>
+                <div class="pkg-badges">
+                  <span class="badge badge-id">Package #${pkg.id}</span>
+                  <span class="badge badge-stage">${pkg.stage}</span>
+                  ${pkg.inheritsFromPackageId ? `<span class="badge badge-inherit" onclick="scrollToPkg(${pkg.inheritsFromPackageId})">Builds on #${pkg.inheritsFromPackageId}</span>` : ''}
+                </div>
+                <h2>${pkg.name}</h2>
+                <div class="suitable">For: ${pkg.suitableFor}</div>
+              </div>
+            </div>
+
+            <div class="options-box">
+              ${pkg.options.length > 1 ? `
+                <div class="option-pills">
+                  ${pkg.options.map((o, idx) => `
+                    <button class="opt-pill ${idx === optIdx ? 'active' : ''}" onclick="selectOption(${pkg.id}, ${idx})">
+                      ${o.optionId}: ${o.customerAppPlatforms.length ? o.customerAppPlatforms.join(' + ') : 'Web Only'}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+              <div class="price-row">
+                <div class="price">${formatINR(opt.startingPriceINR)} <small>starting</small></div>
+                <div class="timeline">${opt.deliveryWorkingDays.min}–${opt.deliveryWorkingDays.max} working days</div>
+              </div>
+            </div>
+
+            <div class="upgrade-note">✨ ${pkg.upgradeBenefit}</div>
+
+            <div class="specs">
+              <div class="spec-item">
+                <span class="spec-label">Customer Apps</span>
+                <span class="spec-val">${opt.customerAppPlatforms.length ? opt.customerAppPlatforms.join(' + ') : 'Web Only'}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Web Panels</span>
+                <span class="spec-val">${pkg.webPanels.length ? pkg.webPanels.join(', ') : 'None'}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Operational Apps</span>
+                <span class="spec-val">${formatOpsApps(pkg.operationalApps)}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Support &amp; Backend</span>
+                <span class="spec-val">${pkg.bugFixSupportDays}d support · ${pkg.backendAndDatabase ? 'DB + API' : 'Static'}</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="features-head">
+                <span>${pkg.inheritsFromPackageId ? 'New Features Added' : 'Included Features'} (${added.length})</span>
+                <span style="color:var(--subtle); font-weight:500;">Total: ${pkg.features.length}</span>
+              </div>
+              <ul class="feature-list" style="margin-top:6px;">
+                ${previewFeatures.map(f => `<li>${f}</li>`).join('')}
+                ${added.length > 5 ? `<li style="list-style:none; color:var(--primary); font-weight:600; margin-left:-18px;">+ ${added.length - 5} more new features...</li>` : ''}
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <label class="compare-check">
+                <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompare(${pkg.id})" />
+                Compare
+              </label>
+              <button class="btn btn-primary" onclick="openDetail(${pkg.id})">View Full Details</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.selectOption = (pkgId, idx) => {
+      state.selectedOptionByPkg[pkgId] = idx;
+      renderGrid();
+    };
+
+    window.scrollToPkg = (pkgId) => {
+      state.track = 'all';
+      state.search = '';
+      state.platform = 'all';
+      document.getElementById('search-input').value = '';
+      document.getElementById('platform-filter').value = 'all';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.track === 'all'));
+      renderGrid();
+      setTimeout(() => {
+        const el = document.getElementById('pkg-' + pkgId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
+    };
+
+    window.toggleCompare = (pkgId) => {
+      const idx = state.compareIds.indexOf(pkgId);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          alert('You can compare up to 3 packages at a time.');
+          renderGrid();
+          return;
+        }
+        state.compareIds.push(pkgId);
+      }
+      renderCompareBar();
+      renderGrid();
+    };
+
+    function renderCompareBar() {
+      const bar = document.getElementById('compare-bar');
+      const chips = document.getElementById('compare-chips');
+      bar.classList.toggle('visible', state.compareIds.length > 0);
+      chips.innerHTML = '<strong style="font-size:13px;">Compare (' + state.compareIds.length + '/3):</strong> ' +
+        state.compareIds.map(id => {
+          const p = CATALOG.packages.find(x => x.id === id);
+          return `<span class="compare-chip">#${p.id} ${p.name} <button onclick="toggleCompare(${id})">&times;</button></span>`;
+        }).join('');
+    }
+
+    window.openDetail = (pkgId) => {
+      const pkg = CATALOG.packages.find(p => p.id === pkgId);
+      const optIdx = state.selectedOptionByPkg[pkg.id] ?? 0;
+      const body = document.getElementById('modal-body');
+
+      body.innerHTML = `
+        <div class="pkg-badges">
+          <span class="badge badge-id">Package #${pkg.id}</span>
+          <span class="badge badge-stage">${pkg.stage}</span>
+          ${pkg.inheritsFromPackageId ? `<span class="badge badge-inherit">Inherits from Package #${pkg.inheritsFromPackageId}</span>` : ''}
+        </div>
+        <h2 style="margin:6px 0 4px;">${pkg.name}</h2>
+        <p style="margin:0; color:var(--muted); font-size:14px;"><strong>Suitable for:</strong> ${pkg.suitableFor}</p>
+        <p style="margin:6px 0 0; color:var(--primary); font-size:14px; font-weight:600;">✨ ${pkg.upgradeBenefit}</p>
+
+        <div class="modal-section">
+          <h4>Pricing Options</h4>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+            ${pkg.options.map((o, i) => `
+              <div style="border:1px solid ${i === optIdx ? 'var(--primary)' : 'var(--border)'}; border-radius:12px; padding:12px; background:${i === optIdx ? 'var(--primary-soft)' : '#fff'};">
+                <div style="font-size:12px; font-weight:700; color:var(--subtle);">${o.optionId}</div>
+                <div style="font-size:22px; font-weight:800; margin:4px 0;">${formatINR(o.startingPriceINR)}</div>
+                <div style="font-size:13px; color:var(--text);">Platforms: <strong>${o.customerAppPlatforms.length ? o.customerAppPlatforms.join(' + ') : 'Web Only'}</strong></div>
+                <div style="font-size:13px; color:var(--accent); font-weight:600;">${o.deliveryWorkingDays.min}–${o.deliveryWorkingDays.max} working days</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>Scope &amp; Architecture</h4>
+          <p style="margin:0 0 10px; font-size:14px; color:var(--muted);">${pkg.scope}</p>
+          <div class="pill-wrap">
+            <span class="tag">Website: ${pkg.website}</span>
+            <span class="tag">Backend &amp; DB: ${pkg.backendAndDatabase ? 'Yes' : 'No'}</span>
+            <span class="tag">Bug-Fix Support: ${pkg.bugFixSupportDays} days</span>
+            <span class="tag">Approach: ${pkg.developmentApproach}</span>
+            ${pkg.webPanels.length ? `<span class="tag">Panels: ${pkg.webPanels.join(', ')}</span>` : ''}
+            ${Object.keys(pkg.operationalApps || {}).length ? `<span class="tag">Ops Apps: ${formatOpsApps(pkg.operationalApps)}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>All Included Features (${pkg.features.length})</h4>
+          <div class="all-features-grid">
+            ${pkg.features.map(f => {
+              const isNew = (pkg.featuresAdded || []).includes(f);
+              return `<div>${isNew ? '🆕' : '✓'} ${f}</div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.add('open');
+    };
+
+    document.getElementById('open-compare').addEventListener('click', () => {
+      if (state.compareIds.length < 2) {
+        alert('Select at least 2 packages to compare.');
+        return;
+      }
+      const pkgs = state.compareIds.map(id => CATALOG.packages.find(p => p.id === id));
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `
+        <h2 style="margin:0 0 12px;">Side-by-Side Comparison</h2>
+        <div style="overflow-x:auto;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                ${pkgs.map(p => `<th>#${p.id} ${p.name}<br><small style="font-weight:500; color:var(--subtle);">${p.stage}</small></th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Starting Price</strong></td>
+                ${pkgs.map(p => `<td>${p.options.map(o => `${o.optionId}: <strong>${formatINR(o.startingPriceINR)}</strong>`).join('<br>')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Timeline</strong></td>
+                ${pkgs.map(p => `<td>${p.options.map(o => `${o.deliveryWorkingDays.min}–${o.deliveryWorkingDays.max} days`).join('<br>')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Customer Apps</strong></td>
+                ${pkgs.map(p => `<td>${p.options.map(o => o.customerAppPlatforms.length ? o.customerAppPlatforms.join(' + ') : 'Web Only').join('<br>')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Web Panels</strong></td>
+                ${pkgs.map(p => `<td>${p.webPanels.length ? p.webPanels.join(', ') : 'None'}</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Operational Apps</strong></td>
+                ${pkgs.map(p => `<td>${formatOpsApps(p.operationalApps)}</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Support</strong></td>
+                ${pkgs.map(p => `<td>${p.bugFixSupportDays} days</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Total Features</strong></td>
+                ${pkgs.map(p => `<td><strong>${p.features.length}</strong> features</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Scope</strong></td>
+                ${pkgs.map(p => `<td>${p.scope}</td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.add('open');
+    });
+
+    document.getElementById('clear-compare').addEventListener('click', () => {
+      state.compareIds = [];
+      renderCompareBar();
+      renderGrid();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    });
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.track = btn.dataset.track;
+        renderGrid();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById('platform-filter').addEventListener('change', (e) => {
+      state.platform = e.target.value;
+      renderGrid();
+    });
+
+    initHeader();
+    renderGrid();
+  </script>
+</body>
+</html>
